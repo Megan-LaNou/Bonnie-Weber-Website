@@ -1,0 +1,333 @@
+package pages
+
+import (
+	"bonnie-weber-website/pkg/meta"
+	"bonnie-weber-website/templates/layouts"
+)
+
+templ Home(m meta.PageMeta) {
+	@layouts.Base(m) {
+		<!-- Hero Section -->
+		<section id="home" class="hero">
+			<div class="hero-overlay"></div>
+			<div class="hero-content">
+				<h1 class="hero-title">Custom Patches, Leathers, Horse Gear & Laser Engraving</h1>
+				<p class="hero-subtitle">Personalized craftsmanship from Thorp, WI</p>
+				<div class="hero-cta">
+					<a href="#contact" class="btn btn-primary">Request a Quote</a>
+					<a href="tel:+1234567890" class="btn btn-secondary">Call Now</a>
+				</div>
+			</div>
+		</section>
+		<!-- Services Detail -->
+		@ServicesDetail()
+		<!-- Gallery -->
+		@Gallery()
+		<!-- About -->
+		@About()
+		<!-- Contact -->
+		@Contact()
+	}
+}
+
+templ ServicesDetail() {
+	<section id="services" class="services-detail">
+		<div class="container">
+			<h2 class="section-title">Our Services</h2>
+			<!-- Custom Embroidered Patches -->
+			<div class="service-detail">
+				<div class="service-detail-content">
+					<h3>Custom Embroidered Patches</h3>
+					<ul>
+						<li>Any custom design - clubs, businesses, events, or personal</li>
+						<li>Available in various sizes from 2" to 12"</li>
+						<li>Sew-on or iron-on backing options</li>
+						<li>High-quality thread and durable materials</li>
+						<li>Perfect for jackets, vests, bags, and more</li>
+					</ul>
+					<a href="#contact" class="btn btn-primary">Get a Quote</a>
+				</div>
+				<div class="service-detail-image">
+					<img src="/static/images/patches-placeholder.jpg" alt="Custom Embroidered Patches" loading="lazy"/>
+				</div>
+			</div>
+			<!-- Rip Patches & Sewing Repairs -->
+			<div class="service-detail reverse">
+				<div class="service-detail-content">
+					<h3>Rip Patches & Sewing Repairs</h3>
+					<ul>
+						<li>Heavy-duty sewing repairs for leather and canvas</li>
+						<li>Professional rip patches for tears and damage</li>
+						<li>Reinforcement for high-stress areas</li>
+						<li>Service for motorcycle gear, work wear, and outdoor equipment</li>
+						<li>Durable repairs that extend item lifespan</li>
+					</ul>
+					<a href="#contact" class="btn btn-primary">Get a Quote</a>
+				</div>
+				<div class="service-detail-image">
+					<img src="/static/images/repairs-placeholder.jpg" alt="Sewing Repairs" loading="lazy"/>
+				</div>
+			</div>
+			<!-- Biker Leathers -->
+			<div class="service-detail">
+				<div class="service-detail-content">
+					<h3>Biker Leathers</h3>
+					<ul>
+						<li>Custom leather jackets and vests</li>
+						<li>New and quality used leather gear</li>
+						<li>Fitting and alterations available</li>
+						<li>Patch application and customization</li>
+						<li>Built for durability and protection</li>
+					</ul>
+					<a href="#contact" class="btn btn-primary">Get a Quote</a>
+				</div>
+				<div class="service-detail-image">
+					<img src="/static/images/leathers-placeholder.jpg" alt="Biker Leathers" loading="lazy"/>
+				</div>
+			</div>
+			<!-- Horse Equipment -->
+			<div class="service-detail reverse">
+				<div class="service-detail-content">
+					<h3>Horse Equipment</h3>
+					<ul>
+						<li>New and used saddles in various styles</li>
+						<li>Quality tack and accessories</li>
+						<li>Bridles, reins, and halters</li>
+						<li>All items inspected for condition and safety</li>
+						<li>Repairs and modifications available</li>
+					</ul>
+					<a href="#contact" class="btn btn-primary">Get a Quote</a>
+				</div>
+				<div class="service-detail-image">
+					<img src="/static/images/horse-equipment-placeholder.jpg" alt="Horse Equipment" loading="lazy"/>
+				</div>
+			</div>
+			<!-- Laser Engraving -->
+			<div class="service-detail">
+				<div class="service-detail-content">
+					<h3>Laser Engraving</h3>
+					<ul>
+						<li>Leather, wood, acrylic, and anodized metal engraving</li>
+						<li>Personalized gifts and commemorative items</li>
+						<li>Business logos and branding</li>
+						<li>Custom designs or choose from our templates</li>
+						<li>Precise, permanent, and professional results</li>
+					</ul>
+					<a href="#contact" class="btn btn-primary">Get a Quote</a>
+				</div>
+				<div class="service-detail-image">
+					<img src="/static/images/laser-engraving-placeholder.jpg" alt="Laser Engraving" loading="lazy"/>
+				</div>
+			</div>
+		</div>
+	</section>
+}
+
+templ Gallery() {
+	<section id="gallery" class="gallery">
+		<div class="container">
+			<h2 class="section-title">Our Work</h2>
+			<div class="gallery-filter">
+				<button class="filter-btn active" data-filter="all">All</button>
+				<button class="filter-btn" data-filter="patches">Patches</button>
+				<button class="filter-btn" data-filter="leathers">Leathers</button>
+				<button class="filter-btn" data-filter="horse">Horse Equipment</button>
+				<button class="filter-btn" data-filter="laser">Laser Engraving</button>
+			</div>
+			<div class="gallery-grid">
+				<!-- Patches -->
+				<div class="gallery-item" data-category="patches">
+					<img src="/static/images/gallery/patch-1.jpg" alt="Custom patch example 1" loading="lazy"/>
+					<div class="gallery-overlay">
+						<h4>Custom Club Patch</h4>
+					</div>
+				</div>
+				<div class="gallery-item" data-category="patches">
+					<img src="/static/images/gallery/patch-2.jpg" alt="Custom patch example 2" loading="lazy"/>
+					<div class="gallery-overlay">
+						<h4>Embroidered Name Patch</h4>
+					</div>
+				</div>
+				<div class="gallery-item" data-category="patches">
+					<img src="/static/images/gallery/patch-3.jpg" alt="Custom patch example 3" loading="lazy"/>
+					<div class="gallery-overlay">
+						<h4>Logo Patch</h4>
+					</div>
+				</div>
+				<!-- Leathers -->
+				<div class="gallery-item" data-category="leathers">
+					<img src="/static/images/gallery/leather-1.jpg" alt="Leather jacket example 1" loading="lazy"/>
+					<div class="gallery-overlay">
+						<h4>Custom Leather Vest</h4>
+					</div>
+				</div>
+				<div class="gallery-item" data-category="leathers">
+					<img src="/static/images/gallery/leather-2.jpg" alt="Leather jacket example 2" loading="lazy"/>
+					<div class="gallery-overlay">
+						<h4>Motorcycle Jacket</h4>
+					</div>
+				</div>
+				<div class="gallery-item" data-category="leathers">
+					<img src="/static/images/gallery/leather-3.jpg" alt="Leather jacket example 3" loading="lazy"/>
+					<div class="gallery-overlay">
+						<h4>Patched Leather Vest</h4>
+					</div>
+				</div>
+				<!-- Horse Equipment -->
+				<div class="gallery-item" data-category="horse">
+					<img src="/static/images/gallery/horse-1.jpg" alt="Horse equipment example 1" loading="lazy"/>
+					<div class="gallery-overlay">
+						<h4>Western Saddle</h4>
+					</div>
+				</div>
+				<div class="gallery-item" data-category="horse">
+					<img src="/static/images/gallery/horse-2.jpg" alt="Horse equipment example 2" loading="lazy"/>
+					<div class="gallery-overlay">
+						<h4>Custom Tack Set</h4>
+					</div>
+				</div>
+				<div class="gallery-item" data-category="horse">
+					<img src="/static/images/gallery/horse-3.jpg" alt="Horse equipment example 3" loading="lazy"/>
+					<div class="gallery-overlay">
+						<h4>Leather Bridle</h4>
+					</div>
+				</div>
+				<!-- Laser Engraving -->
+				<div class="gallery-item" data-category="laser">
+					<img src="/static/images/gallery/laser-1.jpg" alt="Laser engraving example 1" loading="lazy"/>
+					<div class="gallery-overlay">
+						<h4>Engraved Leather Item</h4>
+					</div>
+				</div>
+				<div class="gallery-item" data-category="laser">
+					<img src="/static/images/gallery/laser-2.jpg" alt="Laser engraving example 2" loading="lazy"/>
+					<div class="gallery-overlay">
+						<h4>Wood Engraving</h4>
+					</div>
+				</div>
+				<div class="gallery-item" data-category="laser">
+					<img src="/static/images/gallery/laser-3.jpg" alt="Laser engraving example 3" loading="lazy"/>
+					<div class="gallery-overlay">
+						<h4>Personalized Gift</h4>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+}
+
+templ About() {
+	<section id="about" class="about">
+		<div class="container">
+			<h2 class="section-title">About Bar BK Leatherworks</h2>
+			<div class="about-content">
+				<div class="about-text">
+					<p>Bar BK Leatherworks is a family-owned business dedicated to quality craftsmanship and personalized service. Based in Thorp, Wisconsin, owner Bonnie Weber brings years of experience in leatherwork, sewing, and custom fabrication to every project.</p>
+					<p>From custom embroidered patches to biker leathers, horse equipment, and laser engraving, we take pride in creating durable, personalized items that meet your exact specifications. Whether you're a motorcycle enthusiast, equestrian, or looking for unique personalized gifts, we're here to bring your ideas to life.</p>
+					<p>Our commitment is to provide exceptional quality, fair pricing, and friendly service to every customer. We work with individuals, clubs, businesses, and organizations to create custom items that stand the test of time.</p>
+					<div class="location-notice">
+						<strong>Location Update:</strong> We are currently changing locations. Please contact us to confirm our current address and hours before visiting.
+					</div>
+					<div class="social-links">
+						<h3>Follow Us</h3>
+						<div class="social-icons">
+							<a href="https://www.facebook.com/barbkleatherworks" target="_blank" rel="noopener" class="social-link">
+								<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+									<path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path>
+								</svg>
+								Facebook
+							</a>
+							<a href="https://www.instagram.com/barbkleatherworks" target="_blank" rel="noopener" class="social-link">
+								<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+									<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+								</svg>
+								Instagram
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="about-image">
+					<img src="/static/images/about-placeholder.jpg" alt="Bar BK Leatherworks" loading="lazy"/>
+				</div>
+			</div>
+		</div>
+	</section>
+}
+
+templ Contact() {
+	<section id="contact" class="contact">
+		<div class="container">
+			<h2 class="section-title">Get In Touch</h2>
+			<div class="contact-wrapper">
+				<div class="contact-info">
+					<h3>Contact Information</h3>
+					<div class="contact-item">
+						<strong>Phone:</strong>
+						<a href="tel:+1234567890">(123) 456-7890</a>
+					</div>
+					<div class="contact-item">
+						<strong>Email:</strong>
+						<a href="mailto:info@barbkleatherworks.com">info@barbkleatherworks.com</a>
+					</div>
+					<div class="contact-item">
+						<strong>Location:</strong>
+						<p>Thorp, Wisconsin</p>
+						<p class="location-note">Currently changing locations - please call to confirm address</p>
+					</div>
+					<div class="contact-item">
+						<strong>Response Time:</strong>
+						<p>We typically respond within 24-48 hours</p>
+					</div>
+				</div>
+				<form id="contact-form" class="contact-form">
+					<div class="form-group">
+						<label for="name">Name *</label>
+						<input type="text" id="name" name="name" required/>
+					</div>
+					<div class="form-group">
+						<label for="email">Email *</label>
+						<input type="email" id="email" name="email" required/>
+					</div>
+					<div class="form-group">
+						<label for="phone">Phone</label>
+						<input type="tel" id="phone" name="phone"/>
+					</div>
+					<div class="form-group">
+						<label for="service">Service Type *</label>
+						<select id="service" name="service" required>
+							<option value="">Select a service...</option>
+							<option value="patches">Custom Embroidered Patches</option>
+							<option value="repairs">Rip Patches & Sewing Repairs</option>
+							<option value="leathers">Biker Leathers</option>
+							<option value="horse">Horse Equipment</option>
+							<option value="laser">Laser Engraving</option>
+							<option value="other">Other</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<label for="message">Project Description *</label>
+						<textarea id="message" name="message" rows="5" required></textarea>
+					</div>
+					<div class="form-group">
+						<label for="contact-method">Preferred Contact Method *</label>
+						<div class="radio-group">
+							<label>
+								<input type="radio" name="contact-method" value="email" checked/>
+								Email
+							</label>
+							<label>
+								<input type="radio" name="contact-method" value="phone"/>
+								Phone
+							</label>
+						</div>
+					</div>
+					<div class="form-privacy">
+						<p><small>Your information will be used solely to respond to your request. We respect your privacy and will never share your information with third parties.</small></p>
+					</div>
+					<button type="submit" class="btn btn-primary btn-submit">Send Message</button>
+					<div id="form-message" class="form-message"></div>
+				</form>
+			</div>
+		</div>
+	</section>
+}

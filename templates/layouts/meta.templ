@@ -1,0 +1,33 @@
+package layouts
+
+import "bonnie-weber-website/pkg/meta"
+
+templ MetaTags(m meta.PageMeta) {
+	<meta charset="UTF-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<title>{ m.Title }</title>
+	<meta name="description" content={ m.Description }/>
+	if m.Keywords != "" {
+		<meta name="keywords" content={ m.Keywords }/>
+	}
+	<!-- Open Graph / Facebook -->
+	<meta property="og:type" content="website"/>
+	<meta property="og:url" content={ m.SiteURL + m.Path }/>
+	<meta property="og:title" content={ m.Title }/>
+	<meta property="og:description" content={ m.Description }/>
+	if m.OGImage != "" {
+		<meta property="og:image" content={ m.SiteURL + m.OGImage }/>
+	} else {
+		<meta property="og:image" content={ m.SiteURL + meta.DefaultOGImageFromCtx(ctx) }/>
+	}
+	<!-- Twitter -->
+	<meta property="twitter:card" content="summary_large_image"/>
+	<meta property="twitter:url" content={ m.SiteURL + m.Path }/>
+	<meta property="twitter:title" content={ m.Title }/>
+	<meta property="twitter:description" content={ m.Description }/>
+	if m.OGImage != "" {
+		<meta property="twitter:image" content={ m.SiteURL + m.OGImage }/>
+	} else {
+		<meta property="twitter:image" content={ m.SiteURL + meta.DefaultOGImageFromCtx(ctx) }/>
+	}
+}

@@ -1,0 +1,45 @@
+package layouts
+
+import "bonnie-weber-website/pkg/meta"
+
+templ Base(m meta.PageMeta) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			@MetaTags(m)
+			<link rel="stylesheet" href="/static/css/output.css"/>
+			<link rel="preconnect" href="https://fonts.googleapis.com"/>
+			<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+			<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+		</head>
+		<body class="bg-background text-foreground min-h-screen">
+			<!-- Navigation -->
+			<nav class="navbar">
+				<div class="container">
+					<div class="nav-brand">Bar BK Leatherworks</div>
+					<button class="nav-toggle" aria-label="Toggle navigation">
+						<span></span>
+						<span></span>
+						<span></span>
+					</button>
+					<ul class="nav-menu">
+						<li><a href="#home" class="nav-link">Home</a></li>
+						<li><a href="#services" class="nav-link">Services</a></li>
+						<li><a href="#gallery" class="nav-link">Gallery</a></li>
+						<li><a href="#about" class="nav-link">About</a></li>
+						<li><a href="#contact" class="nav-link">Contact</a></li>
+					</ul>
+				</div>
+			</nav>
+			{ children... }
+			<!-- Footer -->
+			<footer class="footer">
+				<div class="container">
+					<p>&copy; 2026 Bar BK Leatherworks. All rights reserved.</p>
+					<p>Thorp, Wisconsin | <a href="tel:+1234567890">(123) 456-7890</a></p>
+				</div>
+			</footer>
+			<script src="/static/js/main.js"></script>
+		</body>
+	</html>
+}

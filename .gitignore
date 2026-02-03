@@ -1,0 +1,33 @@
+# Binaries
+bonnie-weber-website
+*.exe
+
+# Build artifacts
+tmp/
+*.log
+
+# Environment (never commit secrets)
+.envrc.local
+.env
+
+# Generated files (can be regenerated)
+*_templ.go
+
+# Dependencies
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Old HTML files (preserved for reference)
+# Uncomment these after verifying Go version works:
+# index.html
+# styles.css
+# script.js
+.vercel
